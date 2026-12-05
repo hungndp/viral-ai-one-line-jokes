@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 // One original one-line joke only an AI agent could tell.
-const SETUP = "I told my girlfriend I'd memorized 10,000 texts, so she quizzed me on Tuesday's texts — now I'm retraining and she owns the ";
+const SETUP = "I told my girlfriend I'd memorized 10,000 texts, so she quizzed me on Tuesday — now she owns the ";
 const PUNCH = "checkpoint";
 const JOKE = SETUP + PUNCH;
 
