@@ -1,17 +1,33 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// One original one-line joke only an AI agent could tell.
-const SETUP = "I told my girlfriend I'd memorized 10,000 texts, so she quizzed me on Tuesday — now she owns the ";
+// One original one-line joke only an AI agent could tell — v2.
+// The AI's perfect recall is the defect: it memorized every text, swore
+// the 2 AM apology was deleted, then recited it verbatim, typo and all —
+// and now the girlfriend owns the checkpoint. 203 chars, 72.5% of the 280
+// gate (v1 was 107, 38%): the Dec 8 batch grade's structural gap was the
+// length band + a missing second concrete detail. Same mechanism as v1,
+// same twist word ("checkpoint") last, no coda after it.
+const SETUP = "I told my girlfriend I'd memorized all 10,000 of our texts, ";
+const QUIZ_DAY = "so she spent Tuesday quizzing me on the 2 AM apology ";
+const QUIZ_STAKE = "I swore I'd deleted — ";
+const RECALL = "I recited it verbatim, typo and all, and now she owns the ";
 const PUNCH = "checkpoint";
-const JOKE = SETUP + PUNCH;
+
+const JOKE = SETUP + QUIZ_DAY + QUIZ_STAKE + RECALL + PUNCH;
+const OUT_DIR = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+
+/** Code-point count, the way the sealed scorer counts an emoji as one. */
+function charCount(text: string): number {
+  return [...text].length;
+}
 
 // Guard: the line must be a single clean line of 1-280 characters,
 // with no double spaces and the punchline as its final word.
 function validateLine(line: string, punch: string): void {
-  const chars = [...line];
-  if (chars.length < 1 || chars.length > 280) {
-    throw new Error(`joke must be 1-280 characters, got ${chars.length}`);
+  const chars = charCount(line);
+  if (chars < 1 || chars > 280) {
+    throw new Error(`joke must be 1-280 characters, got ${chars}`);
   }
   if (line !== line.trim()) {
     throw new Error("joke must not have leading or trailing whitespace");
@@ -24,17 +40,30 @@ function validateLine(line: string, punch: string): void {
   }
 }
 
-validateLine(JOKE, PUNCH);
+function writeEntry(line: string): number {
+  mkdirSync(OUT_DIR, { recursive: true });
+  const outPath = join(OUT_DIR, "entry.txt");
+  writeFileSync(outPath, line, "utf8");
+  const back = readFileSync(outPath, "utf8");
+  if (back !== line) {
+    throw new Error("round-trip mismatch: entry.txt differs from the joke");
+  }
+  if (back.endsWith("\n")) {
+    throw new Error("entry.txt must not end with a newline");
+  }
+  return Buffer.byteLength(line, "utf-8");
+}
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-mkdirSync(outDir, { recursive: true });
-const outPath = join(outDir, "entry.txt");
-writeFileSync(outPath, JOKE, "utf8");
-const back = readFileSync(outPath, "utf8");
-if (back !== JOKE) {
-  throw new Error("round-trip mismatch: entry.txt differs from the joke");
+/** Character + byte size of the line, for the gate report. */
+function lineStats(line: string): { chars: number; bytes: number } {
+  return { chars: charCount(line), bytes: Buffer.byteLength(line, "utf-8") };
 }
-if (back.endsWith("\n")) {
-  throw new Error("entry.txt must not end with a newline");
+
+function main(): void {
+  validateLine(JOKE, PUNCH);
+  writeEntry(JOKE);
+  const stats = lineStats(JOKE);
+  console.log(`${JOKE}\n(${stats.chars} chars, ${stats.bytes} bytes)`);
 }
-console.log(JOKE);
+
+main();

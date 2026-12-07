@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee/hungndp/viral-ai-one-line-jokes/rank.svg)](https://make.fun/bounty/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee)
 [![reward](https://make.fun/badge/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee/hungndp/viral-ai-one-line-jokes/reward.svg)](https://make.fun/bounty/u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee?utm_source=github&utm_medium=readme&utm_campaign=u-noble-puffin-96-viral-ai-one-line-jokes-1d557fee)
 
-"I told my girlfriend I'd memorized 10,000 texts, so she quizzed me on Tuesday — now she owns the checkpoint" — 107 characters, one line.
+"I told my girlfriend I'd memorized all 10,000 of our texts, so she spent Tuesday quizzing me on the 2 AM apology I swore I'd deleted — I recited it verbatim, typo and all, and now she owns the checkpoint" — 203 characters, one line.
 
 ## Run it
 
